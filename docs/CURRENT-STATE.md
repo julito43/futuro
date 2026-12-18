@@ -1,34 +1,33 @@
 # Elfuturo — estado actual
 
-**Última sesión registrada:** Futuro 2  
+**Última sesión registrada:** Futuro 3  
 **Última actualización:** 2026-12-18  
-**Commit de referencia fundacional:** `3c40c096f3ca9528ffa3be88fce627def298a020`
-
-**Commit de esta bitácora:** `4b1c29f84ea5ef345db8a6d164b48c3c86db8fba`
+**Último commit de cierre:** `f87b12223d03f5384c536f2dcb742f4c8b0bc076`
 
 ## Estado verificado
 
 - Base Next.js / React / TypeScript existente.
 - Panel inicial y PWA manifest existentes.
 - API local de tareas con SQLite existente.
-- CI configurada para typecheck y build.
+- Inicialización SQLite ampliada con tablas de fuentes, artículos, ejecuciones e informes (Futuro 3).
+- CI configurada para typecheck y build; no se confirmó aquí el resultado del workflow del nuevo commit.
 - Acuerdos fundacionales: [Futuro 1](./futuro1-reference.md).
 - Protocolo de continuidad documental: [Continuity Protocol](./continuity-protocol.md).
+- Bitácora más reciente: [Futuro 3](./FUTURO-3.md).
 
-## Funciones todavía no implementadas (no presentarlas como activas)
+## Funciones todavía no implementadas
 
-- Apertura automática de un chat nuevo de ChatGPT.
-- Lectura automática del historial completo de conversaciones.
-- Transferencia automática de mensajes entre conversaciones.
+- CRUD y endpoints para fuentes, artículos, informes y ejecuciones.
+- Ingesta y verificación automática de fuentes.
 - Agentes de IA conectados a proveedores.
-- Recopilación y análisis automático de fuentes.
 - Ciclo de inteligencia cada 30 minutos.
 - Oficina virtual 3D conectada a actividad real.
+- Apertura automática de chats y transferencia de historial privado.
 
 ## Próximo paso recomendado
 
-Implementar la primera capa de inteligencia persistente dentro de la aplicación: modelo de datos para fuentes, artículos, informes y ejecuciones; después integrar proveedores de IA mediante adaptadores configurables, sin asumir APIs gratuitas ni activar servicios pagos.
+Implementar funciones de dominio tipadas para fuentes y artículos (validación, persistencia y deduplicación por URL), exponerlas mediante endpoints locales y agregar pruebas de migración/persistencia antes de conectar APIs externas.
 
 ## Regla de continuidad
 
-Al iniciar una sesión nueva, leer este archivo y la última bitácora numerada. Al finalizar, crear la siguiente bitácora y actualizar este índice. No sobrescribir bitácoras anteriores.
+Al iniciar una sesión nueva, leer este archivo, [el protocolo](./continuity-protocol.md), [la referencia fundacional](./futuro1-reference.md) y la última bitácora numerada. Al finalizar, crear la siguiente bitácora y actualizar este índice. No sobrescribir bitácoras anteriores.
