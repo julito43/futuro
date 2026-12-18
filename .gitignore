@@ -6,3 +6,9 @@ out/
 !.env.example
 *.log
 .DS_Store
+
+# Local private data (never commit)
+.local/
+*.sqlite
+*.sqlite3
+*.db
