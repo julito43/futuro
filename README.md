@@ -40,3 +40,7 @@ npm run build
 ```
 
 Ver [docs/architecture.md](docs/architecture.md) y [docs/local-runtime.md](docs/local-runtime.md). La gestión de tareas y la base SQLite se ejecutan localmente; la carpeta `.local/` está excluida de Git. No guardar claves ni secretos en Git; usar variables de entorno.
+
+## Continuidad entre sesiones
+
+La fuente persistente de contexto es GitHub. Antes de continuar, leer [el estado actual](docs/CURRENT-STATE.md), [el protocolo de continuidad](docs/continuity-protocol.md) y la última bitácora numerada. La continuidad documental no abre chats ni transfiere automáticamente el historial privado de ChatGPT.
