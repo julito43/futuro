@@ -2,7 +2,9 @@
 
 **Última sesión registrada:** Futuro 2  
 **Última actualización:** 2026-12-18  
-**Último commit de referencia previo:** `3c40c096f3ca9528ffa3be88fce627def298a020`
+**Commit de referencia fundacional:** `3c40c096f3ca9528ffa3be88fce627def298a020`
+
+**Commit de esta bitácora:** `4b1c29f84ea5ef345db8a6d164b48c3c86db8fba`
 
 ## Estado verificado
 
