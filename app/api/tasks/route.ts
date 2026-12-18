@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isLocalRequest } from "@/lib/local-only";
 import { createTask, listTasks } from "@/lib/database";
 
 export const runtime = "nodejs";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  if (!isLocalRequest(request)) return NextResponse.json({ error: "Esta API solo acepta conexiones locales." }, { status: 403 });
   try {
     return NextResponse.json({ tasks: listTasks(), storage: "local-sqlite" });
   } catch {
@@ -12,6 +14,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isLocalRequest(request)) return NextResponse.json({ error: "Esta API solo acepta conexiones locales." }, { status: 403 });
   try {
     const body = await request.json();
     if (!body || typeof body.title !== "string") {
