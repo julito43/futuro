@@ -8,8 +8,18 @@ Elfuturo está pensado para ejecutarse en la PC del usuario. Esta etapa agrega u
 - Para cambiar la ubicación, definir `ELFUTURO_DATA_DIR` antes de iniciar la aplicación.
 - No introducir claves API, contraseñas ni información sensible en issues, commits o archivos versionados.
 
+## Inicio en Windows
+Con Node.js 20 o superior y el repositorio descargado, abrir PowerShell en la carpeta del proyecto y ejecutar:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\\scripts\\start-windows.ps1
+```
+
+El script instala dependencias si hace falta e inicia Next.js enlazado a `127.0.0.1` para que el servidor escuche solo en la PC.
+
 ## API local
-Con la aplicación iniciada en `http://localhost:3000`:
+Con la aplicación iniciada en `http://127.0.0.1:3000`:
 
 - `GET /api/health`: estado del servidor local.
 - `GET /api/tasks`: lista tareas guardadas localmente.
