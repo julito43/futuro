@@ -39,4 +39,4 @@ npx tsc --noEmit
 npm run build
 ```
 
-Ver [docs/architecture.md](docs/architecture.md). No guardar claves ni secretos en Git; usar variables de entorno.
+Ver [docs/architecture.md](docs/architecture.md) y [docs/local-runtime.md](docs/local-runtime.md). La gestión de tareas y la base SQLite se ejecutan localmente; la carpeta `.local/` está excluida de Git. No guardar claves ni secretos en Git; usar variables de entorno.
