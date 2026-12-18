@@ -26,6 +26,7 @@ export default function Home() {
         <a className="brand" href="#"><span className="brand-mark">E</span><span>elfuturo<small>INTELLIGENCE</small></span></a>
         <div className="nav-label">PLATAFORMA</div>
         <a className="nav-item active" href="#overview"><span>▦</span> Resumen general</a>
+        <a className="nav-item" href="/tasks"><span>☷</span> Tareas y operaciones</a>
         <a className="nav-item" href="#areas"><span>◈</span> Áreas de inteligencia</a>
         <a className="nav-item" href="#team"><span>♙</span> Equipo</a>
         <a className="nav-item" href="#method"><span>⌁</span> Metodología</a>
