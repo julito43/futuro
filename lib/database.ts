@@ -119,3 +119,93 @@ export function updateTask(id: string, status: TaskStatus): Task | null {
   const row = db.prepare("SELECT * FROM tasks WHERE id = ?").get(id) as Record<string, unknown>;
   return mapTask(row);
 }
+
+
+export type IntelligenceSource = {
+  id: string; name: string; url: string; category: string; createdAt: string;
+};
+
+export type IntelligenceArticle = {
+  id: string; sourceId: string; externalId: string | null; title: string;
+  url: string; publishedAt: string | null; collectedAt: string; category: string;
+  summary: string; classification: "fact" | "estimate" | "opinion" | "unclassified";
+  confidence: number | null; confidenceNote: string; createdAt: string;
+};
+
+function requiredText(value: unknown, field: string, max: number): string {
+  if (typeof value !== "string" || !value.trim() || value.trim().length > max) {
+    throw new Error(`El campo ${field} debe tener entre 1 y ${max} caracteres.`);
+  }
+  return value.trim();
+}
+
+function safeHttpUrl(value: unknown, field: string): string {
+  const raw = requiredText(value, field, 2048);
+  let parsed: URL;
+  try { parsed = new URL(raw); } catch { throw new Error(`El campo ${field} debe ser una URL válida.`); }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error(`El campo ${field} debe usar HTTP o HTTPS.`);
+  return parsed.toString();
+}
+
+export function listIntelligenceSources(): IntelligenceSource[] {
+  return openDatabase().prepare("SELECT id,name,url,category,created_at AS createdAt FROM intelligence_sources ORDER BY created_at DESC")
+    .all() as IntelligenceSource[];
+}
+
+export function createIntelligenceSource(input: { name: unknown; url: unknown; category: unknown }): IntelligenceSource {
+  const source = {
+    id: randomUUID(),
+    name: requiredText(input.name, "name", 160),
+    url: safeHttpUrl(input.url, "url"),
+    category: requiredText(input.category, "category", 80),
+    createdAt: new Date().toISOString()
+  };
+  try {
+    openDatabase().prepare("INSERT INTO intelligence_sources (id,name,url,category,created_at) VALUES (@id,@name,@url,@category,@createdAt)").run(source);
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("UNIQUE")) throw new Error("Ya existe una fuente registrada con esa URL.");
+    throw error;
+  }
+  return source;
+}
+
+export function createIntelligenceArticle(input: {
+  sourceId: unknown; title: unknown; url: unknown; category: unknown;
+  publishedAt?: unknown; summary?: unknown; classification?: unknown;
+  confidence?: unknown; confidenceNote?: unknown; externalId?: unknown;
+}): IntelligenceArticle {
+  const sourceId = requiredText(input.sourceId, "sourceId", 64);
+  const title = requiredText(input.title, "title", 300);
+  const url = safeHttpUrl(input.url, "url");
+  const category = requiredText(input.category, "category", 80);
+  const classification = input.classification ?? "unclassified";
+  if (!["fact", "estimate", "opinion", "unclassified"].includes(String(classification))) throw new Error("Clasificación no válida.");
+  const confidence = input.confidence == null ? null : input.confidence;
+  if (confidence !== null && (typeof confidence !== "number" || !Number.isFinite(confidence) || confidence < 0 || confidence > 1)) throw new Error("La confianza debe ser un número entre 0 y 1.");
+  const publishedAt = input.publishedAt == null || input.publishedAt === "" ? null : requiredText(input.publishedAt, "publishedAt", 40);
+  const article: IntelligenceArticle = {
+    id: randomUUID(), sourceId, externalId: input.externalId == null ? null : requiredText(input.externalId, "externalId", 200),
+    title, url, publishedAt, collectedAt: new Date().toISOString(), category,
+    summary: typeof input.summary === "string" ? input.summary.slice(0, 5000) : "",
+    classification: classification as IntelligenceArticle["classification"], confidence: confidence as number | null,
+    confidenceNote: typeof input.confidenceNote === "string" ? input.confidenceNote.slice(0, 1000) : "",
+    createdAt: new Date().toISOString()
+  };
+  try {
+    openDatabase().prepare(`INSERT INTO intelligence_articles
+      (id,source_id,external_id,title,url,published_at,collected_at,category,summary,classification,confidence,confidence_note,created_at)
+      VALUES (@id,@sourceId,@externalId,@title,@url,@publishedAt,@collectedAt,@category,@summary,@classification,@confidence,@confidenceNote,@createdAt)`).run(article);
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("UNIQUE")) throw new Error("Ya existe un artículo registrado con esa URL.");
+    if (error instanceof Error && error.message.includes("FOREIGN KEY")) throw new Error("La fuente indicada no existe.");
+    throw error;
+  }
+  return article;
+}
+
+export function listIntelligenceArticles(limit = 50): IntelligenceArticle[] {
+  if (!Number.isInteger(limit) || limit < 1 || limit > 200) throw new Error("El límite debe estar entre 1 y 200.");
+  return openDatabase().prepare(`SELECT id,source_id AS sourceId,external_id AS externalId,title,url,published_at AS publishedAt,
+    collected_at AS collectedAt,category,summary,classification,confidence,confidence_note AS confidenceNote,created_at AS createdAt
+    FROM intelligence_articles ORDER BY collected_at DESC LIMIT ?`).all(limit) as IntelligenceArticle[];
+}
