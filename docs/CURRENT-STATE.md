@@ -1,33 +1,29 @@
 # Elfuturo — estado actual
 
-**Última sesión registrada:** Futuro 3  
-**Última actualización:** 2026-12-18  
-**Último commit de cierre:** `f87b12223d03f5384c536f2dcb742f4c8b0bc076`
+**Última sesión registrada:** Futuro 4  
+**Última actualización:** 2026-12-19  
+**Último commit de cierre:** `15fc3a1d7dc465006d94a06199b634bcbc11a54c`
 
 ## Estado verificado
+- Base Next.js / React / TypeScript, panel inicial y PWA manifest.
+- API local de tareas con SQLite.
+- Esquema persistente para fuentes, artículos, ejecuciones e informes.
+- Operaciones de dominio para crear/listar fuentes y crear/listar artículos.
+- Endpoints locales GET/POST para fuentes y artículos; ambos protegidos por `isLocalRequest`.
+- CI del commit base anterior a Futuro 4 completado con éxito. Los cambios de Futuro 4 todavía no tienen resultado de CI confirmado.
+- Acuerdos: [Futuro 1](./futuro1-reference.md). Protocolo: [continuity-protocol.md](./continuity-protocol.md).
+- Última bitácora: [Futuro 4](./FUTURO-4.md).
 
-- Base Next.js / React / TypeScript existente.
-- Panel inicial y PWA manifest existentes.
-- API local de tareas con SQLite existente.
-- Inicialización SQLite ampliada con tablas de fuentes, artículos, ejecuciones e informes (Futuro 3).
-- CI configurada para typecheck y build; no se confirmó aquí el resultado del workflow del nuevo commit.
-- Acuerdos fundacionales: [Futuro 1](./futuro1-reference.md).
-- Protocolo de continuidad documental: [Continuity Protocol](./continuity-protocol.md).
-- Bitácora más reciente: [Futuro 3](./FUTURO-3.md).
-
-## Funciones todavía no implementadas
-
-- CRUD y endpoints para fuentes, artículos, informes y ejecuciones.
-- Ingesta y verificación automática de fuentes.
-- Agentes de IA conectados a proveedores.
-- Ciclo de inteligencia cada 30 minutos.
-- Oficina virtual 3D conectada a actividad real.
-- Apertura automática de chats y transferencia de historial privado.
+## Pendiente
+- Pruebas automatizadas de persistencia, validación, deduplicación y endpoints.
+- Revisión de autenticación y controles antes de despliegue público.
+- Ingesta/verificación automática de fuentes.
+- CRUD completo de artículos y fuentes.
+- Adaptadores de IA, scheduler de 30 minutos y oficina virtual 3D conectada a actividad real.
+- Apertura automática de chats y transferencia de historial privado: no soportada por el protocolo actual.
 
 ## Próximo paso recomendado
+Agregar pruebas automatizadas de las operaciones de fuentes/artículos y verificar typecheck/build mediante CI. Luego revisar controles de acceso antes de exponer cualquier endpoint.
 
-Implementar funciones de dominio tipadas para fuentes y artículos (validación, persistencia y deduplicación por URL), exponerlas mediante endpoints locales y agregar pruebas de migración/persistencia antes de conectar APIs externas.
-
-## Regla de continuidad
-
-Al iniciar una sesión nueva, leer este archivo, [el protocolo](./continuity-protocol.md), [la referencia fundacional](./futuro1-reference.md) y la última bitácora numerada. Al finalizar, crear la siguiente bitácora y actualizar este índice. No sobrescribir bitácoras anteriores.
+## Continuidad
+Al iniciar una sesión, leer este archivo, el protocolo, la referencia fundacional y la última bitácora. Verificar siempre el HEAD y el estado real del repositorio; no asumir que las descripciones anteriores siguen vigentes.
