@@ -22,7 +22,7 @@ El objetivo es ejecutar ciclos cada 30 minutos: recopilar información mediante 
 La plataforma también contempla sectores de trabajo explorables en una oficina virtual 3D, con escritorios, integrantes, actividades y estado de tareas.
 
 ## Estado actual
-Primera base visual del panel y del organigrama. La automatización real, las fuentes externas, la base de datos, las alertas y la oficina 3D interactiva todavía deben implementarse; no se presentan como funciones ya activas.
+Primera base visual del panel y del organigrama. La base SQLite y las APIs locales de tareas, fuentes y artículos están implementadas. La ingesta externa, los agentes de IA, las alertas, el ciclo automático y la oficina 3D interactiva todavía deben implementarse; no se presentan como funciones ya activas.
 
 ## Desarrollo local
 Requiere Node.js 20 o superior.
