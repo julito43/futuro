@@ -19,7 +19,7 @@ Se leyeron `docs/CURRENT-STATE.md`, `docs/continuity-protocol.md`, `docs/futuro1
 - Lectura remota de los archivos de continuidad, persistencia, rutas API, configuración y bitácora anterior.
 - Historial de commits consultado antes de modificar.
 - Commit de código aceptado por GitHub: `fbed5786f2fffbf5f90d3315890beabba6e94c9b`.
-- No se ejecutaron typecheck, build ni pruebas automatizadas en un entorno local durante esta sesión. La validación CI del nuevo commit queda pendiente de consulta.
+- No se ejecutaron typecheck, build ni pruebas automatizadas en un entorno local durante esta sesión. La ejecución CI #39 para el commit de código estaba `in_progress` al consultar GitHub; no se afirma éxito ni fallo.
 
 ## Riesgos y límites
 - Esta validación no evita SSRF por IPs literales privadas, resolución DNS hacia redes privadas, DNS rebinding, redirecciones o cambios de destino. Antes de crear un fetcher habrá que validar cada IP resuelta, bloquear rangos no públicos, controlar redirecciones y limitar tiempo/tamaño de respuesta.
@@ -34,4 +34,4 @@ Se leyeron `docs/CURRENT-STATE.md`, `docs/continuity-protocol.md`, `docs/futuro1
 4. Diseñar la ingesta con mitigaciones SSRF a nivel DNS/IP/redirecciones.
 
 ## Commit de cierre
-Pendiente de los commits documentales de esta bitácora y del estado actual.
+Commit de código: `fbed5786f2fffbf5f90d3315890beabba6e94c9b`. Commit de bitácora: `483294f32d0b74ae32270ee24c71805075ffef1c`. Commit del estado actual: `7c7ceab92d464ab0f3130f57ec32dac615d47161`.
