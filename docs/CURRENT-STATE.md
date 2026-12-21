@@ -3,7 +3,7 @@
 **Última sesión registrada:** Futuro 6  
 **Última actualización:** 2026-12-21  
 **Último commit de código:** `fbed5786f2fffbf5f90d3315890beabba6e94c9b`  
-**Último commit de bitácora:** `483294f32d0b74ae32270ee24c71805075ffef1c`
+**Último commit de bitácora:** `23259415aef7d0f544fe77b6c250f9c44789d31e`
 
 ## Estado verificado
 - Base Next.js / React / TypeScript, panel inicial y PWA manifest.
@@ -28,7 +28,7 @@
 - Apertura automática de chats y transferencia de historial privado: no soportada por el protocolo actual.
 
 ## Próximo paso recomendado
-Consultar CI de `fbed5786f2fffbf5f90d3315890beabba6e94c9b`; luego introducir pruebas automatizadas ejecutables para la validación y persistencia. No exponer las APIs fuera del entorno local hasta incorporar autenticación apropiada.
+Consultar el resultado de CI #39 para `fbed5786f2fffbf5f90d3315890beabba6e94c9b` (estaba en curso al cierre); luego introducir pruebas automatizadas ejecutables para la validación y persistencia. No exponer las APIs fuera del entorno local hasta incorporar autenticación apropiada.
 
 ## Continuidad
 Al iniciar una sesión, leer este archivo, el protocolo, la referencia fundacional y la última bitácora. Verificar siempre el HEAD y el estado real del repositorio; no asumir que las descripciones anteriores siguen vigentes.
