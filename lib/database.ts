@@ -77,7 +77,6 @@ function openDatabase() {
       created_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS intelligence_reports_created_idx ON intelligence_reports(created_at);
-
   `);
   globalDb.elfuturoDb = db;
   return db;
@@ -120,7 +119,6 @@ export function updateTask(id: string, status: TaskStatus): Task | null {
   return mapTask(row);
 }
 
-
 export type IntelligenceSource = {
   id: string; name: string; url: string; category: string; createdAt: string;
 };
@@ -144,6 +142,11 @@ function safeHttpUrl(value: unknown, field: string): string {
   let parsed: URL;
   try { parsed = new URL(raw); } catch { throw new Error(`El campo ${field} debe ser una URL válida.`); }
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error(`El campo ${field} debe usar HTTP o HTTPS.`);
+  if (parsed.username || parsed.password) throw new Error(`El campo ${field} no puede incluir credenciales.`);
+  const hostname = parsed.hostname.toLowerCase().replace(/\\.$/, "");
+  if (hostname === "localhost" || hostname.endsWith(".localhost") || hostname.endsWith(".local")) {
+    throw new Error(`El campo ${field} no puede apuntar a un nombre de host local.`);
+  }
   return parsed.toString();
 }
 
