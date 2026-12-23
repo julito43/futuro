@@ -3,6 +3,7 @@ import Database from "better-sqlite3";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { safeHttpUrl } from "./safe-url.mjs";
 
 export type TaskStatus = "pending" | "in_progress" | "done" | "blocked";
 export type TeamRole = "Roberto" | "Nicolas" | "Brea" | "Nancy" | "Hugo" | "Naza" | "Sol" | "Gonza" | "Julito";
@@ -137,18 +138,6 @@ function requiredText(value: unknown, field: string, max: number): string {
   return value.trim();
 }
 
-function safeHttpUrl(value: unknown, field: string): string {
-  const raw = requiredText(value, field, 2048);
-  let parsed: URL;
-  try { parsed = new URL(raw); } catch { throw new Error(`El campo ${field} debe ser una URL válida.`); }
-  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error(`El campo ${field} debe usar HTTP o HTTPS.`);
-  if (parsed.username || parsed.password) throw new Error(`El campo ${field} no puede incluir credenciales.`);
-  const hostname = parsed.hostname.toLowerCase().replace(/\\.$/, "");
-  if (hostname === "localhost" || hostname.endsWith(".localhost") || hostname.endsWith(".local")) {
-    throw new Error(`El campo ${field} no puede apuntar a un nombre de host local.`);
-  }
-  return parsed.toString();
-}
 
 export function listIntelligenceSources(): IntelligenceSource[] {
   return openDatabase().prepare("SELECT id,name,url,category,created_at AS createdAt FROM intelligence_sources ORDER BY created_at DESC")
