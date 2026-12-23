@@ -37,10 +37,11 @@ Abrir http://localhost:3000.
 ```bash
 npx tsc --noEmit
 npm run build
+npm test
 ```
 
 Ver [docs/architecture.md](docs/architecture.md) y [docs/local-runtime.md](docs/local-runtime.md). La gestión de tareas y la base SQLite se ejecutan localmente; la carpeta `.local/` está excluida de Git. No guardar claves ni secretos en Git; usar variables de entorno.
 
-## Continuidad entre sesiones
+## Pruebas\n\nLa suite usa el runner nativo de Node.js (`node --test`) y cubre la validación de URLs. Se ejecuta mediante `npm test` y forma parte del workflow de CI. Las pruebas de integración SQLite todavía están pendientes.\n\n## Continuidad entre sesiones
 
 La fuente persistente de contexto es GitHub. Antes de continuar, leer [el estado actual](docs/CURRENT-STATE.md), [el protocolo de continuidad](docs/continuity-protocol.md) y la última bitácora numerada. La continuidad documental no abre chats ni transfiere automáticamente el historial privado de ChatGPT.
