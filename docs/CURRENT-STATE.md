@@ -1,9 +1,9 @@
 # Elfuturo — estado actual
 
-**Última sesión registrada:** Futuro 7  
-**Última actualización:** 2026-12-22  
-**Último commit de código:** `fbed5786f2fffbf5f90d3315890beabba6e94c9b`  
-**Último commit de bitácora:** `ea5e354fc4aced1cf57c6036641fdabfa7092979`
+**Última sesión registrada:** Futuro 8  
+**Última actualización:** 2026-12-23  
+**Último commit de código:** `05f88eacc1bd0148c06cce0a965ab4f218d155cc`  
+**Último commit de bitácora:** `e035aac99d474b0ae5a8a4854d0e1baa11c12dba`
 
 ## Estado verificado
 - Base Next.js / React / TypeScript, panel inicial y PWA manifest.
@@ -13,13 +13,13 @@
 - Endpoints GET/POST para fuentes y artículos; ambos restringidos mediante `isLocalRequest`, que comprueba el Host local. Esto no es autenticación de usuario.
 - Validación de URLs de fuentes y artículos limitada a HTTP/HTTPS; rechaza credenciales embebidas y hosts `localhost`, subdominios `.localhost` y dominios `.local`.
 - Esta validación no constituye protección SSRF completa: no se realizan fetches externos y cualquier futuro fetcher debe validar IPs resueltas, redirecciones y destinos en cada salto.
-- CI #39 para el commit de código `fbed5786f2fffbf5f90d3315890beabba6e94c9b` confirmado como SUCCESS el 2026-12-22: instalación, typecheck y build finalizaron correctamente. No equivale a pruebas unitarias de negocio.
+- CI #45 para el commit `91d1bd81c797730c62af627a242204d9524916d1` confirmó SUCCESS el 2026-12-22: instalación, typecheck y build.\n- Se extrajo `safeHttpUrl` a `lib/safe-url.mjs`, con declaración TypeScript, y se añadieron pruebas nativas `node:test` para entradas válidas, normalización, valores inválidos, protocolos, credenciales y hosts locales.\n- `npm test` quedó incorporado a CI; ejecución #51 para `05f88eacc1bd0148c06cce0a965ab4f218d155cc` estaba QUEUED al cierre. No declarar las pruebas exitosas hasta que termine.
 - El repositorio figura como público; no versionar secretos ni información privada.
 - Acuerdos: [Futuro 1](./futuro1-reference.md). Protocolo: [continuity-protocol.md](./continuity-protocol.md).
-- Última bitácora: [Futuro 7](./FUTURO-7.md).
+- Última bitácora: [Futuro 8](./FUTURO-8.md).
 
 ## Pendiente
-- Agregar pruebas automatizadas específicas de validación URL, persistencia SQLite, deduplicación, claves foráneas y endpoints; incorporarlas a CI.
+- Revisar CI #51 y corregir cualquier fallo.\n- Agregar pruebas de integración de persistencia SQLite, deduplicación, claves foráneas y endpoints; incorporarlas a CI.
 - Autenticación real y revisión de configuración antes de cualquier despliegue remoto.
 - Ingesta/verificación automática de fuentes con mitigaciones SSRF completas.
 - CRUD completo, filtros y paginación.
@@ -28,7 +28,7 @@
 - Apertura automática de chats y transferencia de historial privado: no soportada por el protocolo actual.
 
 ## Próximo paso recomendado
-Introducir pruebas automatizadas ejecutables para la validación de URLs y persistencia SQLite, integrarlas como paso obligatorio del workflow de CI y comprobar que fallan ante entradas inválidas. No exponer las APIs fuera del entorno local hasta incorporar autenticación apropiada.
+Revisar CI #51 y ampliar la suite con pruebas SQLite de integración. `npm test` ya está conectado al workflow, pero su primer resultado sigue pendiente. No exponer las APIs fuera del entorno local hasta incorporar autenticación apropiada.
 
 ## Continuidad
 Al iniciar una sesión, leer este archivo, el protocolo, la referencia fundacional y la última bitácora. Verificar siempre el HEAD y el estado real del repositorio; no asumir que las descripciones anteriores siguen vigentes.
