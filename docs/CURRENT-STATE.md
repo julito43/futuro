@@ -2,8 +2,8 @@
 
 **Última sesión registrada:** Futuro 8  
 **Última actualización:** 2026-12-23  
-**Último commit de código:** `05f88eacc1bd0148c06cce0a965ab4f218d155cc`  
-**Último commit de bitácora:** `e035aac99d474b0ae5a8a4854d0e1baa11c12dba`
+**Último commit de código:** `7441f5ee49389a4abc0b6cc472f893566504138b`  
+**Último commit de bitácora:** `05165bdacc6c4f089a7b26416b5b8099dbec2937`
 
 ## Estado verificado
 - Base Next.js / React / TypeScript, panel inicial y PWA manifest.
@@ -13,7 +13,7 @@
 - Endpoints GET/POST para fuentes y artículos; ambos restringidos mediante `isLocalRequest`, que comprueba el Host local. Esto no es autenticación de usuario.
 - Validación de URLs de fuentes y artículos limitada a HTTP/HTTPS; rechaza credenciales embebidas y hosts `localhost`, subdominios `.localhost` y dominios `.local`.
 - Esta validación no constituye protección SSRF completa: no se realizan fetches externos y cualquier futuro fetcher debe validar IPs resueltas, redirecciones y destinos en cada salto.
-- CI #45 para el commit `91d1bd81c797730c62af627a242204d9524916d1` confirmó SUCCESS el 2026-12-22: instalación, typecheck y build.\n- Se extrajo `safeHttpUrl` a `lib/safe-url.mjs`, con declaración TypeScript, y se añadieron pruebas nativas `node:test` para entradas válidas, normalización, valores inválidos, protocolos, credenciales y hosts locales.\n- `npm test` quedó incorporado a CI; ejecución #51 para `05f88eacc1bd0148c06cce0a965ab4f218d155cc` estaba QUEUED al cierre. No declarar las pruebas exitosas hasta que termine.
+- CI #45 para el commit `91d1bd81c797730c62af627a242204d9524916d1` confirmó SUCCESS el 2026-12-22: instalación, typecheck y build.\n- Se extrajo `safeHttpUrl` a `lib/safe-url.mjs`, con declaración TypeScript, y se añadieron pruebas nativas `node:test` para entradas válidas, normalización, valores inválidos, protocolos, credenciales y hosts locales.\n- `npm test` quedó incorporado a CI; ejecución #51 para `05f88eacc1bd0148c06cce0a965ab4f218d155cc` estaba IN_PROGRESS al verificarlo. Luego se corrigió la normalización del hostname y se añadió la declaración ESM `safe-url.d.mts`; la CI correspondiente a estos commits queda pendiente. No declarar las pruebas exitosas hasta que termine.
 - El repositorio figura como público; no versionar secretos ni información privada.
 - Acuerdos: [Futuro 1](./futuro1-reference.md). Protocolo: [continuity-protocol.md](./continuity-protocol.md).
 - Última bitácora: [Futuro 8](./FUTURO-8.md).
