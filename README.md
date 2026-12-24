@@ -7,22 +7,22 @@ Reunir economía global, mercados e inversiones, tecnología e IA, energía e in
 
 ## Organización
 - **Julito:** jefe y director general.
-- **Roberto:** ingeniero jefe de operaciones. Analiza las tareas, las procesa y decide cómo organizar y entregar la información de la manera más eficiente.
+- **Roberto:** ingeniero jefe de operaciones; organiza y distribuye tareas e información.
 - **Nicolas:** economía global.
 - **Brea:** mercados e inversiones.
-- **Nancy:** diseño y ambientación.
-- **Hugo:** base de datos e información.
+- **Nancy:** diseño y experiencia.
+- **Hugo:** bases de datos e información.
 - **Naza:** inteligencia artificial y tecnología.
 - **Sol:** energía e infraestructura.
 - **Gonza:** verificación, auditoría y riesgos.
 
 ## Funcionamiento previsto
-El objetivo es ejecutar ciclos cada 30 minutos: recopilar información mediante subagentes especializados, analizarla, contrastar fuentes, registrar resultados y distribuir informes/tareas. Roberto coordina el procesamiento y la asignación; Julito supervisa. Se buscan oportunidades e ideas sobre futuro, mercados e inversiones. Los informes deben conservar fuentes, fecha, trazabilidad y nivel de confianza.
+El objetivo es ejecutar ciclos cada 30 minutos: recopilar información mediante fuentes identificables, analizarla, contrastar fuentes, registrar resultados y distribuir informes y tareas. Roberto coordina; Julito supervisa. Los informes deben conservar fuentes, fechas, trazabilidad y nivel de confianza.
 
-La plataforma también contempla sectores de trabajo explorables en una oficina virtual 3D, con escritorios, integrantes, actividades y estado de tareas.
+La plataforma también contempla una oficina virtual 3D conectada a actividad real. Estos ciclos y la oficina 3D son objetivos de producto, no funciones actualmente activas.
 
 ## Estado actual
-Primera base visual del panel y del organigrama. La base SQLite y las APIs locales de tareas, fuentes y artículos están implementadas. La ingesta externa, los agentes de IA, las alertas, el ciclo automático y la oficina 3D interactiva todavía deben implementarse; no se presentan como funciones ya activas.
+La base Next.js/React/TypeScript, el panel inicial, SQLite y las APIs locales de tareas, fuentes y artículos están implementados. Hay pruebas automatizadas de validación de URLs integradas en CI. La ingesta externa, agentes de IA, alertas, scheduler y oficina 3D interactiva todavía están pendientes.
 
 ## Desarrollo local
 Requiere Node.js 20 o superior.
@@ -35,13 +35,14 @@ Abrir http://localhost:3000.
 
 ## Validación
 ```bash
-npx tsc --noEmit
-npm run build
+npm run typecheck
 npm test
+npm run build
 ```
 
-Ver [docs/architecture.md](docs/architecture.md) y [docs/local-runtime.md](docs/local-runtime.md). La gestión de tareas y la base SQLite se ejecutan localmente; la carpeta `.local/` está excluida de Git. No guardar claves ni secretos en Git; usar variables de entorno.
+La suite actual usa el runner nativo `node:test` y cubre validación de URLs. Las pruebas de integración SQLite y de endpoints siguen pendientes.
 
-## Pruebas\n\nLa suite usa el runner nativo de Node.js (`node --test`) y cubre la validación de URLs. Se ejecuta mediante `npm test` y forma parte del workflow de CI. Las pruebas de integración SQLite todavía están pendientes.\n\n## Continuidad entre sesiones
+Ver [docs/architecture.md](docs/architecture.md) y [docs/local-runtime.md](docs/local-runtime.md). La gestión de tareas y la base SQLite se ejecutan localmente; `.local/` está excluida de Git. No guardar claves ni secretos en Git: usar variables de entorno y secretos del entorno de ejecución.
 
-La fuente persistente de contexto es GitHub. Antes de continuar, leer [el estado actual](docs/CURRENT-STATE.md), [el protocolo de continuidad](docs/continuity-protocol.md) y la última bitácora numerada. La continuidad documental no abre chats ni transfiere automáticamente el historial privado de ChatGPT.
+## Continuidad entre sesiones
+GitHub es la fuente persistente del proyecto. Antes de continuar, leer [el estado actual](docs/CURRENT-STATE.md), [el protocolo de continuidad](docs/continuity-protocol.md) y la última bitácora numerada. La continuidad documental no abre chats ni transfiere automáticamente el historial privado de ChatGPT.
