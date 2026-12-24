@@ -1,34 +1,34 @@
 # Elfuturo — estado actual
 
-**Última sesión registrada:** Futuro 8  
-**Última actualización:** 2026-12-23  
+**Última sesión registrada:** Futuro 9  
+**Última actualización:** 2026-12-24  
 **Último commit de código:** `7441f5ee49389a4abc0b6cc472f893566504138b`  
-**Último commit de bitácora:** `05165bdacc6c4f089a7b26416b5b8099dbec2937`
+**Última bitácora:** [FUTURO-9.md](./FUTURO-9.md)  
+**Último commit documental:** pendiente de confirmar al cierre de Futuro 9.
 
 ## Estado verificado
 - Base Next.js / React / TypeScript, panel inicial y PWA manifest.
 - API local de tareas con SQLite.
 - Esquema persistente para fuentes, artículos, ejecuciones e informes.
 - Operaciones para crear/listar fuentes y crear/listar artículos.
-- Endpoints GET/POST para fuentes y artículos; ambos restringidos mediante `isLocalRequest`, que comprueba el Host local. Esto no es autenticación de usuario.
-- Validación de URLs de fuentes y artículos limitada a HTTP/HTTPS; rechaza credenciales embebidas y hosts `localhost`, subdominios `.localhost` y dominios `.local`.
-- Esta validación no constituye protección SSRF completa: no se realizan fetches externos y cualquier futuro fetcher debe validar IPs resueltas, redirecciones y destinos en cada salto.
-- CI #45 para el commit `91d1bd81c797730c62af627a242204d9524916d1` confirmó SUCCESS el 2026-12-22: instalación, typecheck y build.\n- Se extrajo `safeHttpUrl` a `lib/safe-url.mjs`, con declaración TypeScript, y se añadieron pruebas nativas `node:test` para entradas válidas, normalización, valores inválidos, protocolos, credenciales y hosts locales.\n- `npm test` quedó incorporado a CI; ejecución #51 para `05f88eacc1bd0148c06cce0a965ab4f218d155cc` estaba IN_PROGRESS al verificarlo. Luego se corrigió la normalización del hostname y se añadió la declaración ESM `safe-url.d.mts`; la CI correspondiente a estos commits queda pendiente. No declarar las pruebas exitosas hasta que termine.
-- El repositorio figura como público; no versionar secretos ni información privada.
-- Acuerdos: [Futuro 1](./futuro1-reference.md). Protocolo: [continuity-protocol.md](./continuity-protocol.md).
-- Última bitácora: [Futuro 8](./FUTURO-8.md).
+- Endpoints GET/POST para fuentes y artículos; el control `isLocalRequest` comprueba el encabezado Host local, pero no autentica usuarios.
+- Validador `safeHttpUrl` acepta HTTP/HTTPS y rechaza credenciales embebidas y nombres de host locales conocidos. No es protección SSRF completa.
+- Suite `node:test` con cinco grupos de pruebas de validación URL; `npm test` forma parte del workflow CI.
+- CI #58 para el commit `241884ce2130cf362c65035fc6051c48a348f99e` terminó SUCCESS el 2026-12-23. Los pasos Install dependencies, Type check, Unit tests y Build terminaron correctamente: https://github.com/julito43/futuro/actions/runs/51318556891.
+- Repositorio público. No versionar secretos ni datos privados.
+- Referencia fundacional: [Futuro 1](./futuro1-reference.md). Protocolo: [continuity-protocol.md](./continuity-protocol.md).
 
 ## Pendiente
-- Revisar CI #51 y corregir cualquier fallo.\n- Agregar pruebas de integración de persistencia SQLite, deduplicación, claves foráneas y endpoints; incorporarlas a CI.
+- Pruebas de integración SQLite para unicidad, claves foráneas, clasificación, confianza y límites.
+- Pruebas de integración de endpoints.
 - Autenticación real y revisión de configuración antes de cualquier despliegue remoto.
-- Ingesta/verificación automática de fuentes con mitigaciones SSRF completas.
-- CRUD completo, filtros y paginación.
-- Adaptadores de IA, scheduler de 30 minutos y oficina virtual 3D conectada a actividad real.
-- Revisar secretos/configuración de cuenta: los valores de secretos no son accesibles mediante las herramientas de lectura utilizadas.
-- Apertura automática de chats y transferencia de historial privado: no soportada por el protocolo actual.
+- Mitigaciones SSRF completas antes de implementar fetch externo: resolución DNS, rangos IP privados/reservados, redirecciones y validación en cada salto.
+- Ingesta automática, adaptadores de IA, scheduler de 30 minutos, alertas y oficina virtual 3D conectada a actividad real.
+- Revisar secretos/configuración de cuenta mediante la interfaz de GitHub; los valores de secretos no son accesibles mediante las herramientas de lectura utilizadas.
+- Apertura automática de chats y transferencia de historial privado: no soportadas por el protocolo actual.
 
 ## Próximo paso recomendado
-Revisar CI #51 y ampliar la suite con pruebas SQLite de integración. `npm test` ya está conectado al workflow, pero su primer resultado sigue pendiente. No exponer las APIs fuera del entorno local hasta incorporar autenticación apropiada.
+Extraer el esquema SQLite a un módulo reutilizable y escribir pruebas de integración con una base temporal aislada usando la dependencia existente `better-sqlite3`. Ejecutar esas pruebas en CI. No exponer APIs fuera del entorno local hasta implementar autenticación real.
 
 ## Continuidad
-Al iniciar una sesión, leer este archivo, el protocolo, la referencia fundacional y la última bitácora. Verificar siempre el HEAD y el estado real del repositorio; no asumir que las descripciones anteriores siguen vigentes.
+Al iniciar una sesión, leer este archivo, [el protocolo](./continuity-protocol.md), [la referencia fundacional](./futuro1-reference.md) y la última bitácora. Verificar siempre el HEAD y el estado real; no asumir que las descripciones anteriores siguen vigentes.
