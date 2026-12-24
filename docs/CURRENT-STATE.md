@@ -4,7 +4,7 @@
 **Última actualización:** 2026-12-24  
 **Último commit de código:** `7441f5ee49389a4abc0b6cc472f893566504138b`  
 **Última bitácora:** [FUTURO-9.md](./FUTURO-9.md)  
-**Último commit documental:** pendiente de confirmar al cierre de Futuro 9.
+**Commits documentales de Futuro 9:** bitácora `df109bac6415b83ba4dc035e02575b16b9e903f1`; README `0821a8fe13b11942618de8bd845a5325a86c8d7c`; estado `436882125589d19a200cdc7e79ef663812db6f4d`.
 
 ## Estado verificado
 - Base Next.js / React / TypeScript, panel inicial y PWA manifest.
