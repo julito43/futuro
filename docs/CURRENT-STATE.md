@@ -1,34 +1,37 @@
 # Elfuturo — estado actual
 
-**Última sesión registrada:** Futuro 9  
-**Última actualización:** 2026-12-24  
-**Último commit de código:** `7441f5ee49389a4abc0b6cc472f893566504138b`  
-**Última bitácora:** [FUTURO-9.md](./FUTURO-9.md)  
-**Commits documentales de Futuro 9:** bitácora `df109bac6415b83ba4dc035e02575b16b9e903f1`; README `0821a8fe13b11942618de8bd845a5325a86c8d7c`; estado `436882125589d19a200cdc7e79ef663812db6f4d`.
+**Última sesión registrada:** Futuro 10  
+**Última actualización:** 2026-12-25  
+**Último commit de código:** `9287593e2669a4a9e9e4e55feb7832ac23e24694`  
+**Última bitácora:** [FUTURO-10.md](./FUTURO-10.md)  
+**Commit de bitácora:** `e3eba44affaa0dc260a4a014d6dff8d8135c9ce3`
 
 ## Estado verificado
 - Base Next.js / React / TypeScript, panel inicial y PWA manifest.
 - API local de tareas con SQLite.
 - Esquema persistente para fuentes, artículos, ejecuciones e informes.
 - Operaciones para crear/listar fuentes y crear/listar artículos.
-- Endpoints GET/POST para fuentes y artículos; el control `isLocalRequest` comprueba el encabezado Host local, pero no autentica usuarios.
-- Validador `safeHttpUrl` acepta HTTP/HTTPS y rechaza credenciales embebidas y nombres de host locales conocidos. No es protección SSRF completa.
-- Suite `node:test` con cinco grupos de pruebas de validación URL; `npm test` forma parte del workflow CI.
-- CI #58 para el commit `241884ce2130cf362c65035fc6051c48a348f99e` terminó SUCCESS el 2026-12-23. Los pasos Install dependencies, Type check, Unit tests y Build terminaron correctamente: https://github.com/julito43/futuro/actions/runs/51318556891.
+- Endpoints GET/POST para fuentes y artículos; isLocalRequest comprueba Host local, pero no autentica usuarios.
+- Validador safeHttpUrl acepta HTTP/HTTPS y rechaza credenciales embebidas y hosts locales conocidos. No es protección SSRF completa.
+- Suite node:test para URLs, incorporada al CI.
+- Esquema de inteligencia extraído a lib/intelligence-schema.mjs con declaración .d.mts; lib/database.ts invoca el inicializador.
+- Tres pruebas nuevas de SQLite en memoria cubren inicialización idempotente, unicidad de URLs, clave foránea, clasificación y confianza. Están incorporadas a npm test vía node --test.
+- CI #62 para 41c8ae3 terminó SUCCESS el 2026-12-25; Install dependencies, Type check, Unit tests y Build: https://github.com/julito43/futuro/actions/runs/51579613113.
+- CI #66 para d28d4c5 estaba in_progress y CI #67 para 9287593 estaba queued al cerrar Futuro 10. No se confirma todavía la suite nueva.
 - Repositorio público. No versionar secretos ni datos privados.
 - Referencia fundacional: [Futuro 1](./futuro1-reference.md). Protocolo: [continuity-protocol.md](./continuity-protocol.md).
 
 ## Pendiente
-- Pruebas de integración SQLite para unicidad, claves foráneas, clasificación, confianza y límites.
-- Pruebas de integración de endpoints.
+- Verificar CI #66 y #67 y corregir cualquier fallo real.
+- Pruebas de integración de funciones de persistencia y endpoints HTTP.
 - Autenticación real y revisión de configuración antes de cualquier despliegue remoto.
-- Mitigaciones SSRF completas antes de implementar fetch externo: resolución DNS, rangos IP privados/reservados, redirecciones y validación en cada salto.
+- Mitigaciones SSRF completas antes de fetch externo: resolución DNS, rangos IP privados/reservados, redirecciones y validación en cada salto.
 - Ingesta automática, adaptadores de IA, scheduler de 30 minutos, alertas y oficina virtual 3D conectada a actividad real.
-- Revisar secretos/configuración de cuenta mediante la interfaz de GitHub; los valores de secretos no son accesibles mediante las herramientas de lectura utilizadas.
-- Apertura automática de chats y transferencia de historial privado: no soportadas por el protocolo actual.
+- Revisar secretos/configuración mediante la interfaz de GitHub; los valores de secretos no son accesibles mediante estas herramientas.
+- Apertura automática de chats y transferencia de historial privado no están soportadas por el protocolo actual.
 
 ## Próximo paso recomendado
-Extraer el esquema SQLite a un módulo reutilizable y escribir pruebas de integración con una base temporal aislada usando la dependencia existente `better-sqlite3`. Ejecutar esas pruebas en CI. No exponer APIs fuera del entorno local hasta implementar autenticación real.
+Consultar CI #66/#67. Si pasan, agregar pruebas de createIntelligenceSource, createIntelligenceArticle y listados usando base temporal aislada. Luego probar handlers HTTP. No exponer APIs fuera del entorno local hasta implementar autenticación real.
 
 ## Continuidad
 Al iniciar una sesión, leer este archivo, [el protocolo](./continuity-protocol.md), [la referencia fundacional](./futuro1-reference.md) y la última bitácora. Verificar siempre el HEAD y el estado real; no asumir que las descripciones anteriores siguen vigentes.
