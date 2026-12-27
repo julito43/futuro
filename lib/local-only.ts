@@ -1,7 +1,8 @@
 import type { NextRequest } from "next/server";
+import { isLoopbackHostHeader } from "./local-host.mjs";
 
-// The local API intentionally refuses requests addressed to LAN/public hosts.
+// Host allowlisting is a local-development boundary, not user authentication.
+// Do not trust X-Forwarded-Host here: clients can supply it directly.
 export function isLocalRequest(request: NextRequest): boolean {
-  const host = (request.headers.get("host") || "").toLowerCase().split(":")[0].replace(/^\[/, "").replace(/\]$/, "");
-  return host === "localhost" || host === "127.0.0.1" || host === "::1";
+  return isLoopbackHostHeader(request.headers.get("host"));
 }
