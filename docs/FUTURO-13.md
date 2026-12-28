@@ -36,4 +36,7 @@ No se ejecutaron pruebas locales en este entorno. La corrección quedó subida y
 4. Completar mitigación SSRF antes de cualquier descarga externa.
 
 ## Commit de cierre
-Pendiente de la actualización de esta bitácora y del índice de estado.
+- Bitácora: `32cac122f9e31722f61faea8047f8c5c6b3af502`
+- Estado: `8e9435f5617bd7dd6d062c3efe0048a0fe1e958f`
+
+CI de cierre: run #82 (parser) y #83 (tests) estaban `in_progress`; run #84 (bitácora) estaba `queued` al verificar. No se declara éxito hasta su finalización.
