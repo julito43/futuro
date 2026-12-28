@@ -4,7 +4,7 @@
 **Última actualización:** 2026-12-28  
 **Último commit de código:** `5dcce484b5954295008570a3f2b53e35eeee1efc`  
 **Última bitácora:** [FUTURO-13.md](./FUTURO-13.md)  
-**Commit de bitácora:** `32cac122f9e31722f61faea8047f8c5c6b3af502`
+**Commit de bitácora:** `496545e87c5bec578cc8995717e3c7ca75a56ea2`
 
 ## Estado verificado
 - Base Next.js / React / TypeScript, panel inicial y PWA manifest.
