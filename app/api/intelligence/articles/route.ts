@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isLocalRequest } from "@/lib/local-only";
 import { createIntelligenceArticle, listIntelligenceArticles } from "@/lib/database";
 import { parseArticleLimit } from "@/lib/query-limit.mjs";
+import { isJsonObject } from "@/lib/json-object.mjs";
 
 export const runtime = "nodejs";
 
@@ -19,7 +20,7 @@ export async function POST(request: NextRequest) {
   if (!isLocalRequest(request)) return NextResponse.json({ error: "Esta API solo acepta conexiones locales." }, { status: 403 });
   try {
     const body: unknown = await request.json();
-    if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ error: "Cuerpo JSON no válido." }, { status: 400 });
+    if (!isJsonObject(body)) return NextResponse.json({ error: "Cuerpo JSON no válido." }, { status: 400 });
     const article = createIntelligenceArticle(body as Parameters<typeof createIntelligenceArticle>[0]);
     return NextResponse.json({ article }, { status: 201 });
   } catch (error) {
