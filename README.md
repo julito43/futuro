@@ -17,12 +17,14 @@ Reunir economía global, mercados e inversiones, tecnología e IA, energía e in
 - **Gonza:** verificación, auditoría y riesgos.
 
 ## Funcionamiento previsto
-El objetivo es ejecutar ciclos cada 30 minutos: recopilar información mediante fuentes identificables, analizarla, contrastar fuentes, registrar resultados y distribuir informes y tareas. Roberto coordina; Julito supervisa. Los informes deben conservar fuentes, fechas, trazabilidad y nivel de confianza.
+El objetivo es ejecutar ciclos cada 30 minutos: recopilar información mediante fuentes identificables, analizarla, contrastarla, registrar resultados y distribuir informes y tareas. Roberto coordina; Julito supervisa. Los informes deben conservar fuentes, fechas, trazabilidad y nivel de confianza.
 
-La plataforma también contempla una oficina virtual 3D conectada a actividad real. Estos ciclos y la oficina 3D son objetivos de producto, no funciones actualmente activas.
+La recopilación externa, los agentes de IA, el scheduler y la oficina 3D conectada a actividad real son objetivos de producto, no funciones activas.
 
 ## Estado actual
-La base Next.js/React/TypeScript, el panel inicial, SQLite y las APIs locales de tareas, fuentes y artículos están implementados. Hay pruebas automatizadas de validación de URLs integradas en CI. La ingesta externa, agentes de IA, alertas, scheduler y oficina 3D interactiva todavía están pendientes.
+La base Next.js/React/TypeScript, el panel inicial, SQLite y las APIs locales de tareas, fuentes y artículos están implementados. La suite node:test cubre validadores y persistencia; GitHub Actions #94–#100 finalizaron SUCCESS el 2026-12-31.
+
+**Aviso de seguridad:** el control actual de API basado en el encabezado HTTP `Host` no autentica al cliente y puede falsificarse. No debe considerarse una frontera de red ni protección frente a solicitudes remotas. Mantener el servicio limitado a loopback mediante la capa de ejecución/red hasta implementar autenticación real y pruebas de integración HTTP. No exponer estas APIs públicamente.
 
 ## Desarrollo local
 Requiere Node.js 20 o superior.
@@ -40,9 +42,9 @@ npm test
 npm run build
 ```
 
-La suite actual usa el runner nativo `node:test` y cubre validación de URLs. Las pruebas de integración SQLite y de endpoints siguen pendientes.
+La suite usa el runner nativo `node:test`. Las pruebas de integración HTTP de handlers siguen pendientes.
 
-Ver [docs/architecture.md](docs/architecture.md) y [docs/local-runtime.md](docs/local-runtime.md). La gestión de tareas y la base SQLite se ejecutan localmente; `.local/` está excluida de Git. No guardar claves ni secretos en Git: usar variables de entorno y secretos del entorno de ejecución.
+Ver [docs/architecture.md](docs/architecture.md) y [docs/local-runtime.md](docs/local-runtime.md). No guardar claves ni secretos en Git: usar variables de entorno y secretos del entorno de ejecución.
 
 ## Continuidad entre sesiones
 GitHub es la fuente persistente del proyecto. Antes de continuar, leer [el estado actual](docs/CURRENT-STATE.md), [el protocolo de continuidad](docs/continuity-protocol.md) y la última bitácora numerada. La continuidad documental no abre chats ni transfiere automáticamente el historial privado de ChatGPT.
