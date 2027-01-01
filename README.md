@@ -31,9 +31,9 @@ Requiere Node.js 20 o superior.
 
 ```bash
 npm install
-npm run dev
+npm run dev # enlazado únicamente a 127.0.0.1
 ```
-Abrir http://localhost:3000.
+Abrir http://127.0.0.1:3000. `npm start` también enlaza exclusivamente a `127.0.0.1`. No desplegar con bind público hasta incorporar autenticación real y controles de red.
 
 ## Validación
 ```bash
