@@ -3,6 +3,7 @@
 **Última sesión registrada:** Futuro 17  
 **Última actualización:** 2027-01-01  
 **Último commit de código:** `0c637a5aee615b06b83ce8bc08043432a17fd531`  
+**Último commit de documentación:** `de7e0f697498048516b12b63024dd0440e766d72`  
 **Última bitácora:** [FUTURO-17.md](./FUTURO-17.md)
 
 ## Estado verificado
