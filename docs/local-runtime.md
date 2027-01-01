@@ -16,7 +16,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\\scripts\\start-windows.ps1
 ```
 
-El script instala dependencias si hace falta e inicia Next.js enlazado a `127.0.0.1` para que el servidor escuche solo en la PC.
+El script instala dependencias si hace falta. Además, los comandos estándar `npm run dev` y `npm start` fijan `--hostname 127.0.0.1`, por lo que Next.js escucha solo en loopback. No reemplazar estos comandos por configuraciones que enlacen `0.0.0.0` sin implementar antes autenticación y controles de red.
 
 ## API local
 Con la aplicación iniciada en `http://127.0.0.1:3000`:
