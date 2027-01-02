@@ -2,8 +2,8 @@
 
 **Última sesión registrada:** Futuro 18  
 **Última actualización:** 2027-01-02  
-**Último commit de código:** `2d1d14ecc44af8e2aed7ec97273a85dc771916f3`  
-**Último commit de documentación:** `855e3792ed7bf7cb1253c71c6d059bc5e5b88c4b`  
+**Último commit de código:** `84d526752ad063269f9610ea9e63acfa5b8e7bef`  
+**Último commit de documentación:** `1113c3a6c8d2b12be59424158c690cbaa513da09` (README); bitácora `855e3792ed7bf7cb1253c71c6d059bc5e5b88c4b`  
 **Última bitácora:** [FUTURO-18.md](./FUTURO-18.md)
 
 ## Estado verificado
@@ -12,7 +12,7 @@
 - Persistencia y operaciones de fuentes/artículos separadas y cubiertas por pruebas CI.
 - Suite node:test para URLs, esquema SQLite, CRUD de inteligencia, parser de Host, límites HTTP y cuerpos JSON.
 - Los comandos npm estándar `dev` y `start` declaran `--hostname 127.0.0.1`.
-- Futuro 18 añade dos pruebas de regresión estática para impedir que esos comandos pierdan el bind explícito a loopback.
+- Futuro 18 añade dos pruebas de regresión estática para impedir que esos comandos pierdan el bind explícito a loopback; se corrigieron sus patrones regex en el commit `84d5267` tras inspección del archivo.
 - GitHub Actions #104–#109 terminaron `completed / success` al verificar el 2027-01-02; corresponden a los cambios anteriores a Futuro 18.
 - El repositorio es público: no versionar secretos ni datos privados.
 - GitHub es la fuente persistente de continuidad; no lee ni transfiere chats privados.
@@ -24,7 +24,7 @@
 - No se ha implementado protección SSRF completa porque todavía no existe ingesta externa.
 
 ## Pendiente
-- Ejecutar y confirmar CI del commit Futuro 18; las dos nuevas pruebas no se ejecutaron localmente en esta sesión.
+- Ejecutar y confirmar CI del commit final `84d5267`; las dos nuevas pruebas no se ejecutaron localmente en esta sesión.
 - Añadir una prueba de humo TCP controlada para verificar el bind real a loopback y el rechazo desde interfaces externas.
 - Pruebas de integración HTTP de handlers (403/400/201, JSON malformado y límites).
 - Confirmar alertas de dependencias con advisory y árbol actual antes de actualizar paquetes.
