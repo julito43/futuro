@@ -12,7 +12,7 @@ test("standard Next.js commands bind explicitly to IPv4 loopback", () => {
     assert.equal(typeof script, "string", `missing npm script: ${scriptName}`);
     assert.match(
       script,
-      /(?:^|\\s)--hostname\\s+127\\.0\\.0\\.1(?:\\s|$)/,
+      /(?:^|\s)--hostname\s+127\.0\.0\.1(?:\s|$)/,
       `${scriptName} must explicitly bind to 127.0.0.1`,
     );
   }
@@ -21,7 +21,7 @@ test("standard Next.js commands bind explicitly to IPv4 loopback", () => {
 test("standard commands do not bind to all network interfaces", () => {
   for (const scriptName of ["dev", "start"]) {
     const script = packageJson.scripts[scriptName];
-    assert.doesNotMatch(script, /--hostname\\s+0\\.0\\.0\\.0(?:\\s|$)/);
-    assert.doesNotMatch(script, /--hostname\\s+::(?:\\s|$)/);
+    assert.doesNotMatch(script, /--hostname\s+0\.0\.0\.0(?:\s|$)/);
+    assert.doesNotMatch(script, /--hostname\s+::(?:\s|$)/);
   }
 });
