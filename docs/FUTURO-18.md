@@ -43,5 +43,8 @@ Estas son pruebas de regresión estática de configuración. **No prueban la ape
 5. Diseñar protección SSRF antes de cualquier fetch externo.
 
 ## Commit
-- Test: `2d1d14ecc44af8e2aed7ec97273a85dc771916f3`.
-- Commit de esta bitácora: se registrará en el estado actualizado.
+- Test inicial: `2d1d14ecc44af8e2aed7ec97273a85dc771916f3`.
+- Corrección de los matchers regex: `84d526752ad063269f9610ea9e63acfa5b8e7bef`.
+- Bitácora: `855e3792ed7bf7cb1253c71c6d059bc5e5b88c4b`.
+- README: `1113c3a6c8d2b12be59424158c690cbaa513da09`.
+- Estado: actualizado en commit posterior.
